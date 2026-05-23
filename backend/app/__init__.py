@@ -1,0 +1,1 @@
+"""MCPBuilderAI — FastAPI backend."""

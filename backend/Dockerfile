@@ -1,0 +1,15 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# Install deps first so layers cache cleanly on code-only changes.
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app/ ./app/
+COPY templates/ ./templates/
+
+# Railway / Fly / Render inject $PORT at runtime.
+ENV PORT=8000
+EXPOSE 8000
+CMD uvicorn app.main:app --host 0.0.0.0 --port ${PORT}

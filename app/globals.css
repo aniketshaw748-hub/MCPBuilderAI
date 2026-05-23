@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* Inter is the primary body font across the whole app so the landing page
+     and inner routes share the same typography. Geist stays available as a
+     fallback variable for anything that still references --font-geist-*. */
+  --font-sans: var(--font-inter), var(--font-sans-fallback), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Warm + coral palette shared with the marketing landing page. The shadcn
+   tokens are mapped to the same hex values used in marketing.css so every
+   component (Button, Input, Card, Badge, Dialog, Progress, Switch, Sonner)
+   inherits the unified visual language automatically. */
+:root {
+  /* Design system anchors (kept as hex for clarity). */
+  --ink: #1E1B1A;
+  --ink-soft: #5A5450;
+  --muted-tone: #8A837C;
+  --cream: #FAF8F5;
+  --soft: #FFF4EC;
+  --coral: #FF6B35;
+  --coral-hover: #F25B25;
+  --sage: #2D8659;
+  --sage-soft: #E6F0EA;
+  --hairline: #E8E3DA;
+  --hairline-strong: #D8D2C7;
+
+  /* shadcn token bindings. */
+  --background: #FAF8F5;
+  --foreground: #1E1B1A;
+  --card: #FFFFFF;
+  --card-foreground: #1E1B1A;
+  --popover: #FFFFFF;
+  --popover-foreground: #1E1B1A;
+  --primary: #FF6B35;
+  --primary-foreground: #FFFFFF;
+  --secondary: #FFF4EC;
+  --secondary-foreground: #1E1B1A;
+  --muted: #FFF4EC;
+  --muted-foreground: #5A5450;
+  --accent: #FFF4EC;
+  --accent-foreground: #1E1B1A;
+  --destructive: #C8412B;
+  --border: #E8E3DA;
+  --input: #D8D2C7;
+  --ring: #FF6B35;
+
+  --radius: 0.75rem;
+
+  --chart-1: #FF6B35;
+  --chart-2: #F5A623;
+  --chart-3: #2D8659;
+  --chart-4: #5A5450;
+  --chart-5: #8A837C;
+
+  --sidebar: #FAF8F5;
+  --sidebar-foreground: #1E1B1A;
+  --sidebar-primary: #FF6B35;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #FFF4EC;
+  --sidebar-accent-foreground: #1E1B1A;
+  --sidebar-border: #E8E3DA;
+  --sidebar-ring: #FF6B35;
+}
+
+.dark {
+  --background: #1E1B1A;
+  --foreground: #FAF8F5;
+  --card: #2C2826;
+  --card-foreground: #FAF8F5;
+  --popover: #2C2826;
+  --popover-foreground: #FAF8F5;
+  --primary: #FF6B35;
+  --primary-foreground: #FFFFFF;
+  --secondary: #2C2826;
+  --secondary-foreground: #FAF8F5;
+  --muted: #2C2826;
+  --muted-foreground: #B8B0A8;
+  --accent: #2C2826;
+  --accent-foreground: #FAF8F5;
+  --destructive: #EE5A41;
+  --border: rgba(250, 248, 245, 0.1);
+  --input: rgba(250, 248, 245, 0.18);
+  --ring: #FF6B35;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}
